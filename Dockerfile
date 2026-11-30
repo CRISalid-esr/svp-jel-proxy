@@ -19,7 +19,10 @@
 
 ARG JAVA_VERSION=25
 
-ARG ALPINE_VERSION=3.17.1
+## svp-jel-proxy insertion
+## Keep the build and runtime stages on the same Alpine release (musl compatibility).
+ARG ALPINE_RELEASE=3.24
+ARG ALPINE_VERSION=${ALPINE_RELEASE}.4
 ARG JENA_VERSION=""
 
 # Internal, passed between stages.
@@ -28,7 +31,7 @@ ARG FUSEKI_JAR=jena-fuseki-server-${JENA_VERSION}.jar
 ARG JAVA_MINIMAL=/opt/java-minimal
 
 ## ---- Stage: Download and build java.
-FROM eclipse-temurin:${JAVA_VERSION}-alpine AS base
+FROM eclipse-temurin:${JAVA_VERSION}-jdk-alpine-${ALPINE_RELEASE} AS base
 
 ARG JAVA_MINIMAL
 ARG JENA_VERSION
